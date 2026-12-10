@@ -14,7 +14,7 @@ A task management application built using Laravel, PHP, MySQL, Blade and Bootstr
 
 1. Clone the repository:
 
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/mrudhulmohanan/task-manager.git
 
 2. Enter the project folder:
 
