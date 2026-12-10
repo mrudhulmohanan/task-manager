@@ -4,18 +4,20 @@
 
 @section('content')
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h3>{{ $project->name }}</h3>
+    <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+        <div class="flex-grow-1 text-break" style="min-width: 0;">
+            <h4>{{ $project->name }}</h4>
             <p class="text-muted mb-0">
                 {{ $project->description ?? 'No description available.' }}
             </p>
         </div>
 
-        <div>
-            <a href="{{ route('projects.edit', $project) }}" class="btn btn-warning">
-                Edit Project
-            </a>
+        <div class="d-flex gap-2 flex-shrink-0">
+            @can('update', $project)
+                <a href="{{ route('projects.edit', $project) }}" class="btn btn-warning">
+                    Edit Project
+                </a>
+            @endcan
 
             <a href="{{ route('projects.index') }}" class="btn btn-secondary">
                 Back

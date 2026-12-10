@@ -1,37 +1,70 @@
-        <!-- Sidebar -->
-        <div class="col-md-2 p-0 sidebar">
+<!-- Sidebar -->
+<style>
+    .sidebar {
+        background: #1e2a5a;
+        min-height: 100vh;
+    }
 
-            <div class="p-3 border-bottom">
-                <h4 class="mb-0 text-primary">
-                    Task Manager
-                </h4>
-            </div>
+    .sidebar .brand {
+        border-bottom: 1px solid rgba(255, 255, 255, .15);
+    }
 
-            <ul class="nav flex-column mt-3">
+    .sidebar .nav-link {
+        color: #c7cdea;
+        margin: .15rem .75rem;
+        padding: .65rem .9rem;
+        border-radius: .5rem;
+        font-weight: 500;
+    }
 
-                <li class="nav-item">
-                    <a href="{{ route('dashboard') }}" class="nav-link">
-                            Dashboard
-                        </a>
-                </li>
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link:focus-visible {
+        background: rgba(255, 255, 255, .1);
+        color: #fff;
+    }
 
-                <li class="nav-item">
-                    <a href="{{ route('tasks.my-tasks') }}" class="nav-link">
-                            My Tasks
-                        </a>
-                </li>
+    .sidebar .nav-link.active {
+        background: #fff;
+        color: #1e2a5a;
+        font-weight: 700;
+    }
 
-                <li class="nav-item">
-                    <a href="{{ route('projects.index') }}" class="nav-link">
-                            Projects
-                        </a>
-                </li>
+    @media (max-width: 767.98px) {
+        .sidebar {
+            min-height: auto;
+        }
+    }
+</style>
 
-                <li class="nav-item">
-                    <a href="{{ route('tags.index') }}" class="nav-link">
-                            Tags
-                        </a>
-                </li>
-            </ul>
+<div class="col-md-2 p-0 sidebar">
 
-        </div>
+    <div class="brand p-3">
+        <h4 class="mb-0 fw-bold text-white">Task Manager</h4>
+    </div>
+
+    @php
+        $links = [
+            ['label' => 'Dashboard', 'route' => 'dashboard', 'active' => 'dashboard'],
+            ['label' => 'My Tasks', 'route' => 'tasks.my-tasks', 'active' => 'tasks.my-tasks'],
+            ['label' => 'Projects', 'route' => 'projects.index', 'active' => 'projects.*'],
+            ['label' => 'Tags', 'route' => 'tags.index', 'active' => 'tags.*'],
+        ];
+
+        if (Auth::id() === 1) {
+            $links[] = ['label' => 'Users', 'route' => 'users.index', 'active' => 'users.*'];
+        }
+    @endphp
+
+    <ul class="nav flex-column py-3">
+        @foreach ($links as $link)
+            <li class="nav-item">
+                <a href="{{ route($link['route']) }}"
+                    class="nav-link {{ request()->routeIs($link['active']) ? 'active' : '' }}"
+                    @if (request()->routeIs($link['active'])) aria-current="page" @endif>
+                    {{ $link['label'] }}
+                </a>
+            </li>
+        @endforeach
+    </ul>
+
+</div>

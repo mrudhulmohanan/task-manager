@@ -7,15 +7,21 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
 
         <div>
-            <h3>{{ $task->title }}</h3>
+            <h4>{{ $task->title }}</h4>
             <p class="text-muted mb-0">
                 Project: {{ $project->name }}
             </p>
         </div>
 
-        <a href="{{ route('projects.tasks.index', $project) }}" class="btn btn-secondary">
-            Back
-        </a>
+        @if (request('from') === 'my-tasks' || ($task->assigned_to === auth()->id() && $task->project->user_id !== auth()->id()))
+            <a href="{{ route('tasks.my-tasks') }}" class="btn btn-secondary">
+                Back to My Tasks
+            </a>
+        @else
+            <a href="{{ route('projects.tasks.index', $task->project_id) }}" class="btn btn-secondary">
+                Back to Tasks
+            </a>
+        @endif
 
     </div>
 

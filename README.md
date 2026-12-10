@@ -63,7 +63,7 @@ Email: test@example.com
 
 Password: Test@1234
 
-Other seeded users have the password `password`.
+Other seeded users also have the password `Test@1234`.
 
 ## Features
 
@@ -117,17 +117,18 @@ Other seeded users have the password `password`.
 - Tag belongs to many Tasks.
 
 
-### Tag Deletion Behaviour
+### Deletion Behaviour
 
-Tags can be managed by any authenticated user.
+**Project deletion:**
+When a project is deleted, all tasks associated with that project are automatically deleted using the cascading foreign key constraint.
 
-When a tag is deleted, all associations between that tag and tasks are automatically removed from the `tag_task` pivot table through the database's cascading foreign key constraint.
+**User deletion:**
+When a user is deleted, tasks assigned to that user in other users' projects are preserved. Their `assigned_to` field is automatically set to NULL using the `ON DELETE SET NULL` constraint.
 
-The tasks themselves are not deleted or modified. Any other tags associated with those tasks remain intact.
+If the deleted user owns projects, those projects and their associated tasks are deleted through cascading foreign key constraints.
 
-For example, if a task has the tags `Bug`, `Urgent`, and `Backend`, deleting the `Urgent` tag removes only that association. The task and its remaining tags are preserved.
-
-This approach prevents accidental task deletion and keeps task records independent of tag management.
+**Tag deletion:**
+When a tag is deleted, only its associations with tasks are removed. The tasks themselves remain unchanged.
 
 
 ## Technologies

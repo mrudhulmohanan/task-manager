@@ -40,7 +40,7 @@
     </style>
 
     <div class="dash-hero p-4 p-md-5 mb-4">
-        <h3 class="fw-bold mb-2">Welcome back, {{ Auth::user()->name }}</h3>
+        <h3 class="fw-bold mb-2">Welcome back, {{ Auth::user()->name }}</h4>
         <p class="mb-0 opacity-75">
             {{ now()->format('l, j F Y') }}. Open tasks assigned to you: {{ $openTasksCount }}.
         </p>

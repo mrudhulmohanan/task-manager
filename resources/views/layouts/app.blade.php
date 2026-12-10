@@ -66,14 +66,9 @@
                 <div class="content-wrapper">
 
                     @if (session('success'))
-                        <div id="success-alert" class="alert alert-success">
-                            {{ session('success') }}
-                        </div>
-
+                        <div id="success-alert" class="alert alert-success">{{ session('success') }}</div>
                         <script>
-                            setTimeout(() => {
-                                document.getElementById('success-alert')?.remove();
-                            }, 3000); // 3000 ms = 3 seconds
+                            setTimeout(() => document.getElementById('success-alert')?.remove(), 3000);
                         </script>
                     @endif
 

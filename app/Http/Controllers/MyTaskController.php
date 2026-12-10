@@ -28,7 +28,7 @@ class MyTaskController extends Controller
         }
 
         $tasks = $query->latest()
-            ->paginate(2)
+            ->paginate(10)
             ->withQueryString();
 
         return view('tasks.list', compact('tasks'));
